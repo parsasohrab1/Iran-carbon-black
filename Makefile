@@ -1,6 +1,6 @@
 # Iran Carbon Black — common developer commands (PowerShell-friendly via make if installed)
 
-.PHONY: env up down build logs ps health seed
+.PHONY: env up down build logs ps health seed validate test
 
 env:
 	@if not exist .env copy .env.example .env
@@ -27,3 +27,10 @@ health:
 
 seed:
 	python scripts/seed_synthetic.py --base-url http://localhost:8080
+
+# Maturity level 5 public-data validation (Unix / Cloud Agent)
+validate:
+	python3 -m validation.run_evaluation
+
+test:
+	python3 -m pytest -q

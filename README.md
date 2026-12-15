@@ -3,6 +3,56 @@
 
 ---
 
+## Maturity level 5 evidence
+
+Validated **software prototype** for combustion **soft-sensing** and **emissions–energy co-monitoring** on a **real public dataset** (not synthetic plant SCADA). This section is the reproducible evidence trail for the journal study; it does **not** claim Iran Carbon Company plant deployment, closed-loop furnace control, or certified PEMS.
+
+### Dataset
+
+| Item | Detail |
+|---|---|
+| Name | Gas Turbine CO and NOx Emission Data Set (UCI) |
+| URL | https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set |
+| DOI | https://doi.org/10.24432/C5WC95 |
+| Licence | CC BY 4.0 |
+| Local file | `data/public/uci_gt_co_nox.csv` |
+| SHA-256 | `33cbb8c68e24e3782547ccf0ed60d9ec0cc10732c3f84b08ed08fea08bfdaa6a` |
+| Rows | 36,733 hourly aggregates (2011–2015) |
+| Provenance notes | `data/public/DATASET.md`, `data/public/provenance.json` |
+
+Framing: public **combustion / flue-gas** surrogate for carbon-black furnace analytics methods. Distinct from AISGFHS01 gas-turbine *digital twin* papers: this study is offline soft-sensing + co-monitoring with uncertainty, not twin/control deployment.
+
+### How to reproduce (one command)
+
+```bash
+# from repo root (Python 3.11+ with deps from requirements.txt)
+python3 -m validation.run_evaluation   # downloads/verifies data, trains, writes results + figures
+python3 -m pytest -q                   # automated tests (pipeline + feature helpers)
+```
+
+Outputs: `results/results.json`, `results/figures/*.png`.
+
+### Headline metrics (from `results/results.json`)
+
+Temporal protocol follows the UCI note: **train 2011–2013**, **held-out test 2014–2015**; additional **external** check refits on 2011–2014 and tests **2015 only**. Split-conformal 90% intervals. Baselines include a constant mean predictor.
+
+| Target | Best model | Held-out MAE | Mean baseline MAE | Held-out R² | 90% coverage | External-2015 MAE |
+|---|---|---:|---:|---:|---:|---:|
+| NOX (mg/m³) | Ridge | 6.500 | 12.579 | 0.311 | 0.943 | 10.007 |
+| CO (mg/m³) | Random Forest | 0.891 | 1.222 | 0.526 | 0.839 | 1.139 |
+| TEY (energy yield) | Gradient Boosting | 1.459 | 11.746 | 0.985 | 0.595 | 1.099 |
+
+Exact floats are in `results/results.json` (do not round in manuscripts beyond display).
+
+### Limits (honest)
+
+- Dataset is a **gas-turbine** flue-gas series, not Iran Carbon Company furnace SCADA or carbon-black grade lab assays.
+- No plant deployment, no closed-loop control, no regulatory PEMS certification claim.
+- Temporal drift reduces conformal coverage for some targets (notably TEY on 2014–2015); external-year coverage can fall below nominal 90%.
+- NOX R² remains moderate under year shift even when MAE beats the mean baseline.
+
+---
+
 ## Infrastructure setup (Phase 1)
 
 An on-premise microservices-based platform per SRS domain 6.
