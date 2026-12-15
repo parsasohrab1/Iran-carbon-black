@@ -62,3 +62,8 @@ models/**/*.onnx
 # OS
 Thumbs.db
 Desktop.ini
+
+# Keep public validation data & results tracked; ignore local caches only
+validation/__pycache__/
+tests/__pycache__/
+results/*.bak

@@ -1,0 +1,287 @@
+{
+  "product": "Iran-carbon-black",
+  "slug": "carbon-black",
+  "maturity_level": 5,
+  "claim": "Validated prototype for combustion soft-sensing and emissions\u2013energy co-monitoring on the public UCI Gas Turbine CO/NOx dataset (CC BY 4.0), with temporal held-out years 2014\u20132015, conformal 90% intervals, baselines, and external year-2015 check. Not plant deployment or closed-loop furnace control; dataset is a public combustion surrogate, not Iran Carbon Company SCADA.",
+  "dataset": {
+    "name": "Gas Turbine CO and NOx Emission Data Set",
+    "source_url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+    "doi": "https://doi.org/10.24432/C5WC95",
+    "licence": "CC BY 4.0",
+    "sha256": "33cbb8c68e24e3782547ccf0ed60d9ec0cc10732c3f84b08ed08fea08bfdaa6a",
+    "n_rows": 36733,
+    "years": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "protocol": "train 2011-2013; held-out test 2014-2015; external refit 2011-2014 \u2192 2015"
+  },
+  "targets": {
+    "NOX": {
+      "target": "NOX",
+      "features": [
+        "AT",
+        "AP",
+        "AH",
+        "AFDP",
+        "GTEP",
+        "TIT",
+        "TAT",
+        "CDP",
+        "TEY"
+      ],
+      "n_train_2011_2013": 22191,
+      "n_test_2014_2015": 14542,
+      "baselines": {
+        "mean": {
+          "mae": 12.578659378130153,
+          "rmse": 14.373682564448453,
+          "mape_pct": 22.614103026715433,
+          "r2": -0.8468715574427781
+        }
+      },
+      "models": {
+        "ridge": {
+          "mae": 6.500436282730317,
+          "rmse": 8.779826752827212,
+          "mape_pct": 10.764429833157765,
+          "r2": 0.31091549113189243,
+          "conformal_q": 15.916030603467059,
+          "interval_coverage_90": 0.9429927107688076,
+          "fit_seconds": 0.004683587000016587,
+          "mean_infer_ms_per_row": 7.722809792377496e-05
+        },
+        "gbr": {
+          "mae": 11.780952674476385,
+          "rmse": 13.47287946351999,
+          "mape_pct": 19.91146149279605,
+          "r2": -0.6226372544806551,
+          "conformal_q": 13.022446979465292,
+          "interval_coverage_90": 0.6362261036996286,
+          "fit_seconds": 12.418970728000005,
+          "mean_infer_ms_per_row": 0.0024557148260209065
+        },
+        "rf": {
+          "mae": 11.516289205150994,
+          "rmse": 13.080899551888555,
+          "mape_pct": 19.653874784737244,
+          "r2": -0.5295927469724577,
+          "conformal_q": 13.318301095678187,
+          "interval_coverage_90": 0.6501169027644066,
+          "fit_seconds": 3.4878336619999857,
+          "mean_infer_ms_per_row": 0.0046409788199705225
+        }
+      },
+      "best_model": "ridge",
+      "external_year_2015": {
+        "mae": 10.006871481234406,
+        "rmse": 11.769420040602125,
+        "mape_pct": 17.30932705833753,
+        "r2": -0.11785732191568843,
+        "model": "ridge",
+        "conformal_q": 12.828331230659803,
+        "interval_coverage_90": 0.7027356446370531,
+        "n": 7384,
+        "train_years": "2011-2014",
+        "test_year": 2015
+      }
+    },
+    "CO": {
+      "target": "CO",
+      "features": [
+        "AT",
+        "AP",
+        "AH",
+        "AFDP",
+        "GTEP",
+        "TIT",
+        "TAT",
+        "CDP",
+        "TEY"
+      ],
+      "n_train_2011_2013": 22191,
+      "n_test_2014_2015": 14542,
+      "baselines": {
+        "mean": {
+          "mae": 1.2218448202654055,
+          "rmse": 2.234541869411686,
+          "mape_pct": 85.2421655330144,
+          "r2": -0.04169976258237296
+        }
+      },
+      "models": {
+        "ridge": {
+          "mae": 1.412632392982798,
+          "rmse": 1.980111420994358,
+          "mape_pct": 97.36627046414827,
+          "r2": 0.18201596120931018,
+          "conformal_q": 1.5399003311026473,
+          "interval_coverage_90": 0.595929033145372,
+          "fit_seconds": 0.0035388590000025033,
+          "mean_infer_ms_per_row": 5.009063402518466e-05
+        },
+        "gbr": {
+          "mae": 0.9623593414508571,
+          "rmse": 1.795681796860761,
+          "mape_pct": 102.6706361047794,
+          "r2": 0.32729550091323745,
+          "conformal_q": 1.333261887429051,
+          "interval_coverage_90": 0.7930821070004126,
+          "fit_seconds": 12.235232306,
+          "mean_infer_ms_per_row": 0.002502207330490666
+        },
+        "rf": {
+          "mae": 0.8907375362995225,
+          "rmse": 1.507845383297328,
+          "mape_pct": 94.63311491922116,
+          "r2": 0.5256715292590641,
+          "conformal_q": 1.4546527965642955,
+          "interval_coverage_90": 0.8389492504469812,
+          "fit_seconds": 3.6429988690000243,
+          "mean_infer_ms_per_row": 0.0037791996286618795
+        }
+      },
+      "best_model": "rf",
+      "external_year_2015": {
+        "mae": 1.1388580460486686,
+        "rmse": 1.7084471409319422,
+        "mape_pct": 38.8397444791874,
+        "r2": 0.4155848582726712,
+        "model": "rf",
+        "conformal_q": 1.1896024471156266,
+        "interval_coverage_90": 0.6186348862405201,
+        "n": 7384,
+        "train_years": "2011-2014",
+        "test_year": 2015
+      }
+    },
+    "TEY": {
+      "target": "TEY",
+      "features": [
+        "AT",
+        "AP",
+        "AH",
+        "AFDP",
+        "GTEP",
+        "TIT",
+        "TAT",
+        "CDP"
+      ],
+      "n_train_2011_2013": 22191,
+      "n_test_2014_2015": 14542,
+      "baselines": {
+        "mean": {
+          "mae": 11.7458785543501,
+          "rmse": 14.986959815127971,
+          "mape_pct": 9.028062039314763,
+          "r2": -0.0015462565332453604
+        }
+      },
+      "models": {
+        "ridge": {
+          "mae": 3.546713824614348,
+          "rmse": 3.7110399089781367,
+          "mape_pct": 2.699555736695559,
+          "r2": 0.9385905544818897,
+          "conformal_q": 1.3248041859362387,
+          "interval_coverage_90": 0.04064090221427589,
+          "fit_seconds": 0.004563583000020799,
+          "mean_infer_ms_per_row": 5.0873951314088335e-05
+        },
+        "gbr": {
+          "mae": 1.4585825406331143,
+          "rmse": 1.8625082051706618,
+          "mape_pct": 1.1034703417094949,
+          "r2": 0.9845317808740596,
+          "conformal_q": 1.4833753367664357,
+          "interval_coverage_90": 0.5946912391693027,
+          "fit_seconds": 10.682819194000018,
+          "mean_infer_ms_per_row": 0.0025671838124065424
+        },
+        "rf": {
+          "mae": 1.616509189736401,
+          "rmse": 2.0214916513794403,
+          "mape_pct": 1.2132016717623377,
+          "r2": 0.9817783445444248,
+          "conformal_q": 1.4228241898636877,
+          "interval_coverage_90": 0.5252372438454133,
+          "fit_seconds": 3.1120549679999954,
+          "mean_infer_ms_per_row": 0.004556482670884231
+        }
+      },
+      "best_model": "gbr",
+      "external_year_2015": {
+        "mae": 1.0990648900191953,
+        "rmse": 1.4136728032563888,
+        "mape_pct": 0.8417831083608959,
+        "r2": 0.9923644190153766,
+        "model": "gbr",
+        "conformal_q": 2.047306223967993,
+        "interval_coverage_90": 0.8580715059588299,
+        "n": 7384,
+        "train_years": "2011-2014",
+        "test_year": 2015
+      }
+    }
+  },
+  "headline": {
+    "NOX": {
+      "best_model": "ridge",
+      "heldout_mae": 6.500436282730317,
+      "heldout_rmse": 8.779826752827212,
+      "heldout_r2": 0.31091549113189243,
+      "heldout_coverage_90": 0.9429927107688076,
+      "mean_baseline_mae": 12.578659378130153,
+      "external_2015_mae": 10.006871481234406,
+      "external_2015_coverage_90": 0.7027356446370531
+    },
+    "CO": {
+      "best_model": "rf",
+      "heldout_mae": 0.8907375362995225,
+      "heldout_rmse": 1.507845383297328,
+      "heldout_r2": 0.5256715292590641,
+      "heldout_coverage_90": 0.8389492504469812,
+      "mean_baseline_mae": 1.2218448202654055,
+      "external_2015_mae": 1.1388580460486686,
+      "external_2015_coverage_90": 0.6186348862405201
+    },
+    "TEY": {
+      "best_model": "gbr",
+      "heldout_mae": 1.4585825406331143,
+      "heldout_rmse": 1.8625082051706618,
+      "heldout_r2": 0.9845317808740596,
+      "heldout_coverage_90": 0.5946912391693027,
+      "mean_baseline_mae": 11.7458785543501,
+      "external_2015_mae": 1.0990648900191953,
+      "external_2015_coverage_90": 0.8580715059588299
+    }
+  },
+  "figures": [
+    "baselines_mae.png",
+    "conformal_CO.png",
+    "conformal_NOX.png",
+    "conformal_TEY.png",
+    "graphical_abstract.png",
+    "importance_CO.png",
+    "importance_NOX.png",
+    "importance_TEY.png",
+    "parity_CO.png",
+    "parity_NOX.png",
+    "parity_TEY.png"
+  ],
+  "reproducibility": {
+    "command": "python -m validation.run_evaluation",
+    "tests": "python -m pytest -q",
+    "random_state": 42,
+    "conformal_alpha": 0.1
+  },
+  "limits": [
+    "Public gas-turbine flue-gas series is a domain-transfer surrogate for carbon-black furnace analytics; plant sensors/grades differ.",
+    "No closed-loop control, no plant KPI guarantee, no clinical/industrial deployment claim.",
+    "Conformal coverage is approximate under temporal drift; external 2015 coverage may deviate from nominal 90%.",
+    "Distinct from AISGFHS01 gas-turbine digital-twin framing: this study is soft-sensing / co-monitoring methods only."
+  ]
+}
